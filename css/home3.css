@@ -278,10 +278,6 @@ body:has(#home.active){
   z-index:100;
 }
 
-.site-header-v3 .nav-trigger::after{
-  z-index:101;
-}
-
 .site-header-v3:has(.has-mega:hover:not(.is-mega-closed)) .header-top-row,
 .site-header-v3:has(.has-mega:focus-within:not(.is-mega-closed)) .header-top-row{
   border-bottom-color:transparent;

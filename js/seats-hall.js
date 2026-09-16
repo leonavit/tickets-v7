@@ -172,9 +172,18 @@
 
   function activeEventData() {
     try {
-      if (typeof getEventById === "function" && typeof activeEventId !== "undefined") {
-        return getEventById(activeEventId) || null;
+      let id;
+      try {
+        id = typeof activeEventId !== "undefined" ? activeEventId : null;
+      } catch (_) {
+        id = null;
       }
+      if (id == null || !Number.isFinite(Number(id))) {
+        const n = Number(sessionStorage.getItem("ticketsActiveEventId"));
+        id = Number.isFinite(n) && n > 0 ? n : 1;
+      }
+      if (typeof getEventById === "function") return getEventById(id) || null;
+      if (typeof window.getEventById === "function") return window.getEventById(id) || null;
     } catch (_) {}
     return null;
   }
@@ -222,11 +231,16 @@
       else hero.prepend(timer);
     }
     const ev = activeEventData();
-    const title = ev && ev.title ? ev.title : "המופע";
+    const label =
+      typeof window.seatsShowLabel === "function"
+        ? window.seatsShowLabel(ev)
+        : ev && ev.title
+          ? ev.title
+          : "עידן רייכל";
     const showName = document.getElementById("seatsShowName");
     const poster = document.getElementById("seatsSummaryPoster");
     if (showName) {
-      showName.textContent = title;
+      showName.textContent = label;
       showName.hidden = false;
     }
     if (poster) {
@@ -235,7 +249,7 @@
           ? eventImage(ev)
           : "assets/events/1.jpg";
       poster.src = src;
-      poster.alt = title;
+      poster.alt = ev && ev.title ? ev.title : label;
     }
   }
 
@@ -1198,6 +1212,31 @@
     );
   }
 
+  function releaseSheetScrollLock(restoreY) {
+    const html = document.documentElement;
+    const body = document.body;
+    const wasLocked =
+      html.classList.contains("seats-summary-sheet-open") ||
+      body.classList.contains("seats-summary-sheet-open") ||
+      !!body.style.top;
+    sheetTouchActive = false;
+    html.classList.remove("seats-summary-sheet-open");
+    body.classList.remove("seats-summary-sheet-open");
+    body.style.top = "";
+    body.style.position = "";
+    body.style.left = "";
+    body.style.right = "";
+    body.style.width = "";
+    body.style.overflow = "";
+    if (!wasLocked) return;
+    const y =
+      restoreY == null
+        ? sheetLockY
+        : Math.max(0, Number(restoreY) || 0);
+    window.scrollTo(0, y);
+  }
+  window.releaseSeatsSummaryScrollLock = releaseSheetScrollLock;
+
   function syncSheetScrollLock() {
     const html = document.documentElement;
     const body = document.body;
@@ -1209,10 +1248,7 @@
       body.classList.add("seats-summary-sheet-open");
       body.style.top = `-${sheetLockY}px`;
     } else {
-      html.classList.remove("seats-summary-sheet-open");
-      body.classList.remove("seats-summary-sheet-open");
-      body.style.top = "";
-      window.scrollTo(0, sheetLockY);
+      releaseSheetScrollLock(sheetLockY);
     }
   }
   window.syncSeatsSummaryScrollLock = syncSheetScrollLock;
