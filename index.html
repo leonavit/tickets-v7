@@ -19,6 +19,9 @@
   } catch (e) { /* ignore */ }
   document.documentElement.dataset.palette = "dark";
   document.documentElement.classList.add("theme-boot-dark");
+  if (/(^|\.)github\.io$/.test(location.hostname)) {
+    document.documentElement.dataset.sitePreview = "pages";
+  }
   var LOGO_SRC = {
     brand: "assets/images/logo.png",
     light: "assets/images/logowhite.png",
@@ -48,6 +51,11 @@
     --footer-bg:#03051A;--carousel-heading-a:#ffffff;--carousel-btn-a:#f00358;
     --carousel-heading-b:#ffffff;--carousel-btn-b:#f00358;--chrome-bg:#03051A;--soft:#1d1640;
   }
+  html[data-site-preview="pages"] .theme-options-tab,
+  html[data-site-preview="pages"] .theme-options-panel,
+  html[data-site-preview="pages"] .theme-options-backdrop{
+    display:none !important;
+  }
 </style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -58,9 +66,9 @@
 <link rel="apple-touch-icon" href="assets/images/favicon.png?v=favmicbold2">
 <link rel="stylesheet" href="css/styles.css?v=mega-close1">
 <link rel="stylesheet" href="css/seats-hall.css?v=sold-only1">
-<link rel="stylesheet" href="css/home2.css?v=slider-shadow1">
+<link rel="stylesheet" href="css/home2.css?v=slider-border-grad1">
 <link rel="stylesheet" href="css/home3.css?v=mega-close1">
-<link rel="stylesheet" href="css/theme-options.css?v=slider-size1">
+<link rel="stylesheet" href="css/theme-options.css?v=pages-hide-settings1">
 <link rel="stylesheet" href="css/site-login.css">
 </head>
 <body class="site-locked theme-palette-dark">
@@ -706,7 +714,7 @@
 <script src="js/search-dropdowns.js"></script>
 <script src="js/vendor/ScrollTrigger.min.js"></script>
 <script src="js/text-animations.js"></script>
-<script src="js/theme-options.js?v=slider-shadow1"></script>
+<script src="js/theme-options.js?v=slider-default-wrapper2"></script>
 <script src="js/vendor/lottie.min.js"></script>
 <script src="assets/lottie/music-notes.js"></script>
 <script src="assets/lottie/standup-mic.js"></script>

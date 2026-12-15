@@ -362,9 +362,27 @@ body[data-hero-width="wrapper"] .hero.hero-v2{
   border-radius:18px;
   overflow:hidden;
 }
-body[data-hero-border="on"]:has(#home.active) .hero.hero-v2.hero-v3,
-body[data-hero-border="on"] .hero.hero-v2{
-  border:1px solid var(--brand-dark,#f00358);
+body[data-hero-border="on"]:has(#home.active) .hero.hero-v2.hero-v3::after,
+body[data-hero-border="on"] .hero.hero-v2::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:6;
+  border-radius:inherit;
+  padding:1px;
+  pointer-events:none;
+  background:linear-gradient(
+    90deg,
+    transparent 0%,
+    #f00358 42%,
+    #f00358 58%,
+    transparent 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
 }
 body[data-hero-shadow="on"]:has(#home.active) .hero.hero-v2.hero-v3,
 body[data-hero-shadow="on"] .hero.hero-v2{

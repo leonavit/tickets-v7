@@ -623,6 +623,13 @@
 
 
 
+/* Public GitHub Pages preview: no template-settings button or panel. */
+html[data-site-preview="pages"] .theme-options-tab,
+html[data-site-preview="pages"] .theme-options-panel,
+html[data-site-preview="pages"] .theme-options-backdrop{
+  display:none !important;
+}
+
 /* Always hide site settings (theme options) on mobile */
 @media(max-width:960px){
   .theme-options-tab,

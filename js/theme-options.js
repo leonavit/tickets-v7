@@ -84,10 +84,11 @@
     showDatesQty: "medium",
     popularBokeh: false,
     disableSiteLogin: true,
-    heroWidth: "full",
+    heroWidth: "wrapper",
     heroHeight: null,
-    heroBorder: true,
+    heroBorder: false,
     heroShadow: false,
+    heroFrame: "wrapper-plain",
   };
   const HERO_HEIGHT_MIN = 280;
   const HERO_HEIGHT_MAX = 960;
@@ -178,9 +179,18 @@
       }
       next.popularBokeh = !!next.popularBokeh;
       next.disableSiteLogin = !!next.disableSiteLogin;
-      next.heroWidth = next.heroWidth === "wrapper" ? "wrapper" : "full";
-      next.heroBorder = next.heroBorder !== false;
-      next.heroShadow = !!next.heroShadow;
+      /* One-time: the wrapper slider, with no border and no shadow, is the default. */
+      if (parsed.heroFrame !== "wrapper-plain") {
+        next.heroWidth = "wrapper";
+        next.heroBorder = false;
+        next.heroShadow = false;
+        next.heroFrame = "wrapper-plain";
+        next._heroFrameMigrated = true;
+      } else {
+        next.heroWidth = next.heroWidth === "full" ? "full" : "wrapper";
+        next.heroBorder = next.heroBorder === true;
+        next.heroShadow = next.heroShadow === true;
+      }
       const heroHeight = Number(next.heroHeight);
       next.heroHeight =
         Number.isFinite(heroHeight) &&
@@ -295,11 +305,11 @@
     document.body.dataset.showDatesQty = showDatesQty;
     document.body.classList.toggle("popular-bokeh-on", !!state.popularBokeh);
     document.body.classList.toggle("site-login-disabled", !!state.disableSiteLogin);
-    state.heroWidth = state.heroWidth === "wrapper" ? "wrapper" : "full";
+    state.heroWidth = state.heroWidth === "full" ? "full" : "wrapper";
     document.body.dataset.heroWidth = state.heroWidth;
-    state.heroBorder = state.heroBorder !== false;
+    state.heroBorder = state.heroBorder === true;
     document.body.dataset.heroBorder = state.heroBorder ? "on" : "off";
-    state.heroShadow = !!state.heroShadow;
+    state.heroShadow = state.heroShadow === true;
     document.body.dataset.heroShadow = state.heroShadow ? "on" : "off";
     if (state.heroHeight) {
       root.style.setProperty("--hero-slider-height", state.heroHeight + "px");
@@ -1088,9 +1098,9 @@
     borderCheck.className = "theme-options-check";
     borderCheck.innerHTML =
       '<input type="checkbox" name="themeHeroBorder">' +
-      "<span>הצג בורדר<small>כשמסומן — מסגרת של 1px בורוד האתר סביב בלוק הסליידר. בלי סימון המסגרת מוסתרת</small></span>";
+      "<span>הצג בורדר<small>כשמסומן — מסגרת של 1px בגרדיאנט כמו תחתית ההאדר. בלי סימון המסגרת מוסתרת</small></span>";
     const borderInput = borderCheck.querySelector("input");
-    borderInput.checked = state.heroBorder !== false;
+    borderInput.checked = state.heroBorder === true;
     borderInput.addEventListener("change", () => {
       state.heroBorder = borderInput.checked;
       applyTheme();
@@ -1250,8 +1260,11 @@
 
   function boot() {
     state = readStored();
+    const heroFrameMigrated = !!state._heroFrameMigrated;
+    delete state._heroFrameMigrated;
     buildUI();
     applyTheme();
+    if (heroFrameMigrated) writeStored();
     syncCardLayoutControls();
     syncTextAnimationControls();
     syncShowDatesQtyControls();
