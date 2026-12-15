@@ -86,9 +86,9 @@
     disableSiteLogin: true,
     heroWidth: "wrapper",
     heroHeight: null,
-    heroBorder: false,
+    heroBorder: true,
     heroShadow: false,
-    heroFrame: "wrapper-plain",
+    heroFrame: "wrapper-border",
   };
   const HERO_HEIGHT_MIN = 280;
   const HERO_HEIGHT_MAX = 960;
@@ -179,12 +179,12 @@
       }
       next.popularBokeh = !!next.popularBokeh;
       next.disableSiteLogin = !!next.disableSiteLogin;
-      /* One-time: the wrapper slider, with no border and no shadow, is the default. */
-      if (parsed.heroFrame !== "wrapper-plain") {
+      /* One-time: wrapper slider with the gradient border on, and no shadow. */
+      if (parsed.heroFrame !== "wrapper-border") {
         next.heroWidth = "wrapper";
-        next.heroBorder = false;
+        next.heroBorder = true;
         next.heroShadow = false;
-        next.heroFrame = "wrapper-plain";
+        next.heroFrame = "wrapper-border";
         next._heroFrameMigrated = true;
       } else {
         next.heroWidth = next.heroWidth === "full" ? "full" : "wrapper";
